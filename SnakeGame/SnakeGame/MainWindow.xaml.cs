@@ -17,10 +17,12 @@ namespace SnakeGame
         private int score = 0;
         private Random rng = new Random();
         private bool isGameRunning = false;
+        private RecordManager recordManager = new RecordManager();
 
         public MainWindow()
         {
             InitializeComponent();
+            RecordText.Text = recordManager.GetRecord("Классический").ToString();
             gameTimer = new DispatcherTimer();
             gameTimer.Interval = TimeSpan.FromMilliseconds(200);
             gameTimer.Tick += GameTimer_Tick;
@@ -49,6 +51,8 @@ namespace SnakeGame
             GameCanvas.Children.Clear();
             score = 0;
             ScoreText.Text = "0";
+            string mode = ModeComboBox.SelectedIndex == 0 ? "Классический" : "Усложненный";
+            RecordText.Text = recordManager.GetRecord(mode).ToString();
             isGameRunning = true;
 
             snake = new Snake(fieldWidth / 2, fieldHeight / 2);
@@ -136,6 +140,11 @@ namespace SnakeGame
         {
             isGameRunning = false;
             gameTimer.Stop();
+
+            string mode = ModeComboBox.SelectedIndex == 0 ? "Классический" : "Усложненный";
+            recordManager.UpdateRecord(mode, score);
+            RecordText.Text = recordManager.GetRecord(mode).ToString();
+
             MessageBox.Show(message, "Игра окончена", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 

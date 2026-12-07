@@ -1,0 +1,32 @@
+﻿<Window x:Class="SnakeGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SnakeGame"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <Button x:Name="StartButton" Content="Старт" Width="80" Height="30" Click="StartButton_Click"/>
+            <Label Content="Режим:" Margin="10,0,5,0" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ModeComboBox" Width="120" Height="30">
+                <ComboBoxItem Content="Классический" IsSelected="True"/>
+                <ComboBoxItem Content="Усложненный"/>
+            </ComboBox>
+            <Label Content="Счет:" Margin="10,0,5,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ScoreText" Text="0" VerticalAlignment="Center" FontSize="16"/>
+            <Label Content="Рекорд:" Margin="10,0,5,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="RecordText" Text="0" VerticalAlignment="Center" FontSize="16"/>
+        </StackPanel>
+
+        <!-- Игровое поле -->
+        <Canvas x:Name="GameCanvas" Grid.Row="1" Background="Black" Width="320" Height="320"/>
+    </Grid>
+</Window>
